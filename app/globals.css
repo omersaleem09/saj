@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink-900 text-white antialiased;
+    font-feature-settings: 'ss01', 'cv01';
+  }
+
+  ::selection {
+    @apply bg-gold-500 text-ink-900;
+  }
+}
+
+@layer components {
+  .container-luxe {
+    @apply mx-auto w-full max-w-7xl px-6 lg:px-10;
+  }
+
+  .text-gold-gradient {
+    @apply bg-gold-shimmer bg-clip-text text-transparent;
+    background-size: 200% auto;
+  }
+
+  .text-shimmer {
+    @apply bg-gold-shimmer bg-clip-text text-transparent animate-shimmer;
+    background-size: 200% auto;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-none
+           bg-gold-gradient px-8 py-3.5 font-medium text-ink-900
+           tracking-wide uppercase text-sm
+           transition-all duration-300 hover:shadow-[0_0_30px_rgba(212,175,55,0.5)]
+           hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-none
+           border border-gold-500 bg-transparent px-8 py-3.5
+           font-medium text-gold-500 tracking-wide uppercase text-sm
+           transition-all duration-300 hover:bg-gold-500 hover:text-ink-900
+           hover:shadow-[0_0_20px_rgba(212,175,55,0.4)];
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 rounded-none
+           border-t border-gold-500/30 bg-ink-800/80 backdrop-blur-sm
+           px-4 py-3 font-medium text-gold-400 tracking-widest uppercase text-xs
+           transition-all duration-300 hover:bg-gold-500 hover:text-ink-900
+           hover:border-gold-500;
+  }
+
+  .luxe-card {
+    @apply relative overflow-hidden bg-ink-800 border border-gold-500/10
+           transition-all duration-500 hover:border-gold-500/40
+           hover:shadow-[0_20px_60px_-15px_rgba(212,175,55,0.25)];
+  }
+
+  .gold-divider {
+    @apply h-px w-24 bg-gold-gradient mx-auto;
+  }
+
+  .section-title {
+    @apply font-serif text-4xl md:text-5xl lg:text-6xl tracking-tight;
+  }
+
+  .section-eyebrow {
+    @apply uppercase tracking-[0.3em] text-xs text-gold-500 font-medium;
+  }
+
+  .input-luxe {
+    @apply w-full bg-ink-800 border border-gold-500/20 px-4 py-3
+           text-white placeholder:text-silver-500 transition-colors
+           focus:outline-none focus:border-gold-500
+           focus:shadow-[0_0_0_1px_rgba(212,175,55,0.2)];
+  }
+
+  .label-luxe {
+    @apply block text-xs uppercase tracking-widest text-gold-400 mb-2 font-medium;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #B8860B, #D4AF37);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FFD700;
+}
+
+/* Smooth font rendering */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Image hover effect */
+.zoom-hover {
+  overflow: hidden;
+}
+
+.zoom-hover img {
+  transition: transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.zoom-hover:hover img {
+  transform: scale(1.08);
+}
